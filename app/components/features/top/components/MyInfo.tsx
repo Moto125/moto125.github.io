@@ -4,7 +4,7 @@ import { SiGithub, SiQiita, SiX } from 'react-icons/si';
 
 export default function MyInfo() {
   return (
-    <div className="flex items-center bg-background m-4">
+    <div className="flex absolute items-center m-4">
       {/* 画像 */}
       <Image
         src="/myIcon.jpg"
@@ -16,7 +16,7 @@ export default function MyInfo() {
       {/* 職業 */}
       <div className="flex flex-col">
         <p className="text-on-secondary text-sm">フロントエンドエンジニア</p>
-        <h1 className="text-4xl font-bold text-on-main">Moto</h1>
+        <h1 className="text-4xl font-bold text-on-main">Machi</h1>
         {/* リンクボタン */}
         <div className="flex flex-row items-center gap-2">
           <SiGithub

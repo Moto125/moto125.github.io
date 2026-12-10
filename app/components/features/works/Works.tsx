@@ -10,6 +10,12 @@ const works = [
     description: 'チェックリストの作成・管理を行うデスクトップアプリケーション',
     url: 'https://github.com/Moto125/list-checker',
   },
+  {
+    title: 'ポートフォリオ',
+    techStack: ['Next.js', 'TypeScript', 'TailwindCSS'],
+    description:
+      'このポートフォリオサイトです。仕事でコーディングできないので、このサイトはAIを使わずに自分でコーディングしています。',
+  },
 ];
 
 export default function Works() {
@@ -18,12 +24,12 @@ export default function Works() {
       <Title title="Works" />
       {works.map((work, index) => (
         <Card
-          onClick={() => window.open(work.url, '_blank')}
           key={index}
           title={work.title}
           version={work.version}
           techStack={work.techStack}
           description={work.description}
+          url={work.url}
         />
       ))}
     </div>
