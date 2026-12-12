@@ -2,7 +2,33 @@
 import Image from 'next/image';
 import { SiGithub, SiQiita, SiX } from 'react-icons/si';
 
-export default function MyInfo() {
+export default function MyInfo({ bottomColor }: { bottomColor: string | undefined }) {
+  const hexToRgb = (hex: string) => {
+    const clean = hex.replace(/^#/, '').trim();
+    const fullHex =
+      clean.length === 3
+        ? clean
+            .split('')
+            .map(ch => ch + ch)
+            .join('')
+        : clean;
+
+    if (!/^[0-9a-fA-F]{6}$/.test(fullHex)) {
+      throw new Error(`Invalid HEX color: ${hex}`);
+    }
+
+    return {
+      r: parseInt(fullHex.slice(0, 2), 16),
+      g: parseInt(fullHex.slice(2, 4), 16),
+      b: parseInt(fullHex.slice(4, 6), 16),
+    };
+  };
+
+  const colorRGB = bottomColor ? hexToRgb(bottomColor) : undefined;
+
+  const textColorLuminance = colorRGB
+    ? (colorRGB.r * 0.299 + colorRGB.g * 0.587 + colorRGB.b * 0.114) / 255
+    : 0;
   return (
     <div className="flex absolute items-center m-4">
       {/* 画像 */}
@@ -15,20 +41,40 @@ export default function MyInfo() {
       />
       {/* 職業 */}
       <div className="flex flex-col">
-        <p className="text-on-secondary text-sm">フロントエンドエンジニア</p>
-        <h1 className="text-4xl font-bold text-on-main">Machi</h1>
+        <p
+          className={`${textColorLuminance > 0.5 ? 'text-on-top' : 'text-on-top-secondary'} text-sm`}
+        >
+          フロントエンドエンジニア
+        </p>
+        <h1
+          className={`${textColorLuminance > 0.5 ? 'text-on-top' : 'text-on-top-secondary'} text-4xl font-bold`}
+        >
+          Machi
+        </h1>
         {/* リンクボタン */}
         <div className="flex flex-row items-center gap-2">
           <SiGithub
-            style={{ fontSize: 30, color: 'var(--color-on-main)' }}
+            style={{
+              fontSize: 30,
+              color:
+                textColorLuminance > 0.5 ? 'var(--color-on-top)' : 'var(--color-on-top-secondary)',
+            }}
             onClick={() => window.open('https://github.com/Moto125', '_blank')}
           />
           <SiX
-            style={{ fontSize: 30, color: 'var(--color-on-main)' }}
+            style={{
+              fontSize: 30,
+              color:
+                textColorLuminance > 0.5 ? 'var(--color-on-top)' : 'var(--color-on-top-secondary)',
+            }}
             onClick={() => window.open('https://twitter.com/Motooyie', '_blank')}
           />
           <SiQiita
-            style={{ fontSize: 30, color: 'var(--color-on-main)' }}
+            style={{
+              fontSize: 30,
+              color:
+                textColorLuminance > 0.5 ? 'var(--color-on-top)' : 'var(--color-on-top-secondary)',
+            }}
             onClick={() => window.open('https://qiita.com/moto_125', '_blank')}
           />
         </div>

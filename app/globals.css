@@ -7,6 +7,8 @@
   --color-tertiary: #67e0db;
   --color-on-main: #222222;
   --color-on-secondary: #555555;
+  --color-on-top: #222222;
+  --color-on-top-secondary: #ededed;
   --background: #ffffff;
   --foreground: #171717;
 }
@@ -19,6 +21,8 @@
     --color-tertiary: #008582;
     --color-on-main: #dddddd;
     --color-on-secondary: #bbbbbb;
+    --color-on-top: #ededed;
+    --color-on-top-secondary: #222222;
     --background: #0a0a0a;
     --foreground: #ededed;
   }
@@ -31,6 +35,8 @@
   --color-tertiary: var(--color-tertiary);
   --color-on-main: var(--color-on-main);
   --color-on-secondary: var(--color-on-secondary);
+  --color-on-top: var(--color-on-top);
+  --color-on-top-secondary: var(--color-on-top-secondary);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
