@@ -8,9 +8,9 @@ export default function Top() {
   return (
     <div className="flex relative items-end justify-between w-full h-60">
       {/* ヘッダーで好きなことする */}
-      <HeroStage colors={currentColors} />
+      <HeroStage colors={currentColors ? currentColors[0] : undefined} test={currentColors ? currentColors[1] : undefined} />
       {/* 情報 */}
-      <MyInfo bottomColor={currentColors?.bottom} />
+      <MyInfo bottomColor={currentColors ? currentColors[0].bottom : undefined} />
     </div>
   );
 }

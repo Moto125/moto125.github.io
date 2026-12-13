@@ -73,7 +73,6 @@ const getColorsByProgress = (
   endColors: TopColors | undefined,
   progress: number
 ): TopColors => {
-  // TODO: 2026/12/11 ここから再開
   const interpolateColor = (startColor: string, endColor: string, progress: number): string => {
     const startRGB = startColor.match(/\w\w/g)?.map(c => parseInt(c, 16)) || [0, 0, 0];
     const endRGB = endColor.match(/\w\w/g)?.map(c => parseInt(c, 16)) || [0, 0, 0];
@@ -98,7 +97,7 @@ const getColorsByProgress = (
 /**
  * トップのグラデーションカラーを生成する関数
  */
-export const generateGradientColor = (): TopColors | undefined => {
+export const generateGradientColor = (): [TopColors, Date] | undefined => {
   let colors:
     | {
         startColors: TopColors;
@@ -168,5 +167,5 @@ export const generateGradientColor = (): TopColors | undefined => {
   const progress = Math.min(Math.max(elapsedTime / deltaTime, 0), 1);
 
   // NOTE: ここでほしいのは、進行度、開始カラー、終了カラー
-  return getColorsByProgress(colors.startColors, colors.endColors, progress);
+  return [getColorsByProgress(colors.startColors, colors.endColors, progress), now];
 };
