@@ -97,7 +97,7 @@ const getColorsByProgress = (
 /**
  * トップのグラデーションカラーを生成する関数
  */
-export const generateGradientColor = (): [TopColors, Date] | undefined => {
+export const generateGradientColor = (now: Date): TopColors | undefined => {
   let colors:
     | {
         startColors: TopColors;
@@ -106,7 +106,6 @@ export const generateGradientColor = (): [TopColors, Date] | undefined => {
     | undefined;
   let startTime: Date | undefined;
   let endTime: Date | undefined;
-  const now = new Date();
 
   const sunriseTime = new Date();
   sunriseTime.setHours(timeColorsInfoList.sunrise.hour, timeColorsInfoList.sunrise.minute, 0, 0);
@@ -167,5 +166,5 @@ export const generateGradientColor = (): [TopColors, Date] | undefined => {
   const progress = Math.min(Math.max(elapsedTime / deltaTime, 0), 1);
 
   // NOTE: ここでほしいのは、進行度、開始カラー、終了カラー
-  return [getColorsByProgress(colors.startColors, colors.endColors, progress), now];
+  return getColorsByProgress(colors.startColors, colors.endColors, progress);
 };
