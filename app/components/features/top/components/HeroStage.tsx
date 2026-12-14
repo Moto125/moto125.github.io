@@ -1,4 +1,4 @@
-import { TopColors } from '../utils/colorGradient';
+import { TopColors } from '../hooks/useColorGradient';
 /**
  * 好きなことするステージ
  * @returns

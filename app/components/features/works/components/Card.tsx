@@ -17,9 +17,9 @@ export default function Card({ title, version, techStack, description, url }: Ca
   return (
     <div
       onClick={() => handleCardClick(url)}
-      className="flex flex-row w-max-2/3 hover:scale-105 duration-200 border border-main rounded-2xl bg-background mx-4"
+      className="flex flex-row w-full hover:scale-105 duration-200 border border-main rounded-2xl bg-background mp-4"
     >
-      <div className="p-3 items-start">
+      <div className="p-3 flex flex-col justify-between w-full">
         <div className="flex items-center justify-between">
           <div className="flex flex-row items-center">
             <p className="text-2xl text-on-main font-semibold">{title}</p>

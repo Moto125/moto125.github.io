@@ -2,9 +2,9 @@ import Title from '@/app/components/common/Title';
 
 export default function Profile() {
   return (
-    <div className="flex flex-col items-start justify-between w-max-2/3 mx-4 gap-6">
+    <div className="flex flex-col items-start justify-between w-max-2/3 mx-8 gap-6">
       <Title title="PROFILE" />
-      <div className="flex flex-col gap-6 mx-8">
+      <div className="flex flex-col gap-6">
         <section className="flex flex-col gap-2">
           <h2 className="text-sm font-semibold tracking-wider text-secondary uppercase">
             Career & Skills

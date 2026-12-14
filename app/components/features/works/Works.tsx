@@ -20,7 +20,7 @@ const works = [
 
 export default function Works() {
   return (
-    <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
+    <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left px-10">
       <Title title="Works" />
       {works.map((work, index) => (
         <Card
