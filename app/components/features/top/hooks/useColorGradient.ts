@@ -54,6 +54,8 @@ const timeColorsInfoList = {
 export const useColorGradient = () => {
   // グラデーションカラー
   const [gradientColors, setGradientColors] = useState<TopColors | undefined>(undefined);
+  // 色取得状態
+  const [isColorsReady, setIsColorsReady] = useState(false);
 
   // 指定の時間に分を加算する関数
   const addMinuteToTime = (time: Date, minutes: number): Date => {
@@ -174,6 +176,7 @@ export const useColorGradient = () => {
       // NOTE: ここでほしいのは、進行度、開始カラー、終了カラー
       const gradientColors = getColorsByProgress(colors.startColors, colors.endColors, progress);
       await setGradientColors(gradientColors);
+      setIsColorsReady(true);
     };
 
     generateColors(); // 初回のカラー生成
@@ -183,5 +186,6 @@ export const useColorGradient = () => {
 
   return {
     gradientColors,
+    isColorsReady,
   };
 };

@@ -33,10 +33,13 @@
   --color-main: var(--color-main);
   --color-secondary: var(--color-secondary);
   --color-tertiary: var(--color-tertiary);
+  /* テキストカラー */
   --color-on-main: var(--color-on-main);
   --color-on-secondary: var(--color-on-secondary);
+  /* Top用のテキストカラー */
   --color-on-top: var(--color-on-top);
   --color-on-top-secondary: var(--color-on-top-secondary);
+  /* 背景色と前景色 */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);

@@ -1,8 +1,12 @@
 'use client';
 import Image from 'next/image';
 import { SiGithub, SiQiita, SiX } from 'react-icons/si';
+import { useColorGradient } from '../hooks/useColorGradient';
 
-export default function MyInfo({ bottomColor }: { bottomColor: string | undefined }) {
+export default function MyInfo() {
+  const bottomColor = useColorGradient().gradientColors?.bottom;
+  const isReady = useColorGradient().isColorsReady;
+
   const hexToRgb = (hex: string) => {
     const clean = hex.replace(/^#/, '').trim();
     const fullHex =
@@ -29,6 +33,9 @@ export default function MyInfo({ bottomColor }: { bottomColor: string | undefine
   const textColorLuminance = colorRGB
     ? (colorRGB.r * 0.299 + colorRGB.g * 0.587 + colorRGB.b * 0.114) / 255
     : 0;
+  
+  if (!isReady) return null;
+  
   return (
     <div className="flex absolute items-center m-4">
       {/* 画像 */}
@@ -37,7 +44,7 @@ export default function MyInfo({ bottomColor }: { bottomColor: string | undefine
         alt="profile"
         width={100}
         height={100}
-        className="rounded-full border-3 border-main mr-2"
+        className="rounded-full border-2 border-on-secondary mr-2"
       />
       {/* 職業 */}
       <div className="flex flex-col">
